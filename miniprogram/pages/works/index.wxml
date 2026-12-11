@@ -1,0 +1,17 @@
+<import src="/utils/ripple.wxml"/>
+<view class="wrap with-bottom sequence-{{routeMotion}}">
+  <view class="title phase-photo">往期作品</view>
+  <view wx:if="{{error}}" class="notice">作品列表刷新失败<button class="retry" bindtap="reload" hover-class="pressed" hover-start-time="0" hover-stay-time="85">重试</button></view>
+  <view wx:for="{{works}}" wx:key="key" wx:for-index="idx" class="work phase-content middle">
+    <view class="work-toggle" id="touch-toggle-1-{{idx}}" bindtouchstart="touchRipple" data-index="{{idx}}" bindtap="toggle" hover-class="pressed" hover-start-time="0" hover-stay-time="85">
+      <image wx:if="{{item.images[0]}}" src="{{item.images[0]}}" mode="aspectFill" class="cover"/>
+      <view class="row name"><text class="section-title">{{item.title}}</text><text class="chevron {{expanded === idx ? 'open' : ''}}">＋</text></view>
+    </view>
+    <view wx:if="{{expanded === idx}}" class="result-in">
+      <view wx:if="{{item.description}}" class="paragraph">{{item.description}}</view>
+      <view class="gallery"><image wx:for="{{item.images}}" wx:for-item="photo" wx:for-index="photoIdx" wx:key="*this" mode="aspectFill" lazy-load src="{{photo}}" data-work="{{idx}}" data-photo="{{photoIdx}}" bindtap="preview"/></view>
+    </view>
+  </view>
+  <view class="bottom"><navigator id="touch-custom-2" bindtouchstart="touchRipple" data-light="yes" open-type="switchTab" url="/pages/custom/index" class="primary to-custom" hover-class="pressed" hover-start-time="0" hover-stay-time="85">我也想定制</navigator></view>
+</view>
+<template is="ripple" data="{{wave: wave}}"/>

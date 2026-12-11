@@ -1,0 +1,3 @@
+<import src="/utils/ripple.wxml"/>
+<view class="notice about-entry"><image src="/assets/vectorgrow-tree.svg" mode="aspectFit" class="about-mark"/><button id="touch-openCulture-1" bindtouchstart="touchRipple" class="retry" bindtap="openCulture">进入团队文化</button></view>
+<template is="ripple" data="{{wave: wave}}"/>

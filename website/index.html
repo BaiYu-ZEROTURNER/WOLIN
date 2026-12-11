@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>沃林 WOLIN · 团体服装定制</title>
+<meta name="description" content="沃林向远 VectorGrow 为校园社团、运动赛事与毕业班级设计和制作定制服装。填写需求，我们会联系你确认款式、细节与报价。">
+<meta name="theme-color" content="#f6f6f4">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="沃林 WOLIN">
+<meta property="og:title" content="沃林 WOLIN · 为团队定制服装">
+<meta property="og:description" content="从校园社团到运动赛事，为团队设计和制作服装。">
+<meta property="og:url" content="https://wolinbrand.com/">
+<meta property="og:image" content="https://wolinbrand.com/website/assets/custom.jpg">
+ <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fbfaf7'/%3E%3Cpath d='M16 28V13' stroke='%23121316' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M16 21c-5 0-7.6-3-8.4-8 5 .2 7.6 2.4 8.4 8z' fill='%233a3c40'/%3E%3Cpath d='M16 17c5 0 7.6-3 8.4-8-5 .2-7.6 2.4-8.4 8z' fill='%23686b70'/%3E%3Cpath d='M16 12c-3.4-1-5.2-3.2-5.6-6.6 3.6.4 5.3 2.4 5.6 6.6z' fill='%2392959a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script defer src="assets/tshirt-data.js"></script>
+<script defer src="blueprint.js"></script>
+<script defer src="model.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<canvas id="lattice" class="lattice" aria-hidden="true"></canvas>
+<header class="site-head">
+  <a class="brand" href="./" aria-label="沃林 WOLIN 首页">
+    <svg class="brand-mark" viewBox="0 0 24 32" width="24" height="32" aria-hidden="true" focusable="false">
+      <path d="M12 30V12" stroke="#121316" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M12 22c-5 0-7.5-3-8.4-7.4 4.8.2 7.4 2.4 8.4 7.4Z" fill="#3a3c40" fill-opacity=".92"/>
+      <path d="M12 18c5 0 7.5-3 8.4-7.4-4.8.2-7.4 2.4-8.4 7.4Z" fill="#686b70" fill-opacity=".92"/>
+      <path d="M12 12.5c-3.6-1-5.5-3.4-6-7 3.9.4 5.7 2.6 6 7Z" fill="#92959a" fill-opacity=".92"/>
+    </svg>
+    <span class="brand-type">沃林<span class="brand-latin">WOLIN</span></span>
+  </a>
+</header>
+
+<nav class="page-dots" aria-label="页面导航">
+  <a href="#page1" class="dot" aria-label="第一页：首页"></a>
+  <a href="#page2" class="dot" aria-label="第二页：定制下单"></a>
+</nav>
+
+<main>
+  <!-- 第一页：标题 + 模型 + 提交按钮 -->
+  <section class="slide page-hero" id="page1" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow eyebrow--center"><span class="eyebrow-line" aria-hidden="true"></span>VectorGrow · 深圳</p>
+      <h1 id="hero-title">为<span class="rise">团队</span><br>定制服装</h1>
+      <p class="lead">从校园社团到运动赛事，为团队设计和制作服装。</p>
+      <ul class="chips" aria-label="服务范围">
+        <li class="chip chip-lav">校园社服</li>
+        <li class="chip chip-mint">赛事队服</li>
+        <li class="chip chip-sky">毕业纪念</li>
+      </ul>
+    </div>
+    <h2 id="model-title" class="sr-only">白色短袖定制样品，鼠标靠近会有惊喜</h2>
+    <div class="model-stage">
+      <canvas id="shirt" aria-label="白色短袖定制样品，鼠标靠近会散开星光"></canvas>
+    </div>
+    <div class="model-cta-row">
+      <a class="btn btn-solid model-cta" href="#page2">提交定制需求</a>
+    </div>
+  </section>
+
+  <!-- 第二页：订单页（黑底白字） -->
+  <section class="slide page-dark" id="page2" aria-labelledby="inquiry-title">
+    <div class="beliefs reveal" id="beliefs">
+      <div class="beliefs-side">
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>我们相信什么</p>
+        <ul class="axioms">
+          <li><span class="rule rule-lav" aria-hidden="true"></span>方向</li>
+          <li><span class="rule rule-mint" aria-hidden="true"></span>力量</li>
+          <li><span class="rule rule-sky" aria-hidden="true"></span>生长</li>
+        </ul>
+      </div>
+      <div class="beliefs-body">
+        <p class="quote">Vector 是向量。方向，是你认定的事；大小，是你愿意投入的力量；Grow，是这份力量在一次次行动中生长。</p>
+        <p class="quote-source">沃林向远 VectorGrow</p>
+      </div>
+    </div>
+
+    <div class="inquiry reveal" id="inquiry">
+      <div class="inquiry-copy">
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>定制咨询</p>
+        <h2 id="inquiry-title">告诉我们你的需求</h2>
+        <p class="lead">填写数量和交付时间，我们会联系你确认细节和报价。</p>
+        <p class="note">
+          <svg viewBox="0 0 18 18" width="17" height="17" aria-hidden="true" focusable="false">
+            <circle cx="9" cy="9" r="7.6" fill="#2a2c2e" stroke="#8a8d90" stroke-width="1"/>
+            <path d="M5.6 9.2 8 11.6l4.4-4.6" fill="none" stroke="#f2f2f0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          联系方式仅用于跟进这次定制咨询。
+        </p>
+        <ol class="steps" aria-label="定制流程">
+          <li><span class="step-no">01</span>提交需求</li>
+          <li><span class="step-no">02</span>确认款式与报价</li>
+          <li><span class="step-no">03</span>制作与交付</li>
+        </ol>
+      </div>
+
+      <form class="order-card">
+        <div class="form-grid">
+          <label class="field"><span>组织名称</span><input name="organization" maxlength="100" autocomplete="organization" required></label>
+          <label class="field"><span>联系人</span><input name="person" maxlength="48" autocomplete="name" required></label>
+          <label class="field"><span>联系电话</span><input name="phone" type="tel" maxlength="30" autocomplete="tel" required></label>
+          <label class="field"><span>微信号</span><input name="wechatId" maxlength="64" required></label>
+          <label class="field field-wide field-quantity"><span>预计数量</span><input name="quantity" type="number" min="1" max="100000" inputmode="numeric" required></label>
+          <label class="field field-wide"><span>定制需求</span><textarea name="idea" rows="4" maxlength="1500" placeholder="服装类型、用途、预计交付日期" required></textarea></label>
+        </div>
+        <button class="btn btn-solid btn-submit" type="submit">提交需求</button>
+        <p id="status" class="form-status" role="status"></p>
+      </form>
+    </div>
+
+    <footer class="site-foot">
+      <span>深圳沃林品牌管理有限公司</span>
+      <span class="foot-mid">WOLINBRAND.COM</span>
+      <span>© 2026 沃林向远 VectorGrow</span>
+    </footer>
+  </section>
+</main>
+</body>
+</html>

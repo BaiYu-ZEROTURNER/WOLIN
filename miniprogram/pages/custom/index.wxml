@@ -1,0 +1,41 @@
+<import src="/utils/ripple.wxml"/>
+<view class="sequence-{{motion}}"><view class="custom-stage phase-photo"><image src="/assets/custom.jpg" mode="aspectFill" class="hero"/></view>
+<view wx:if="{{done}}" class="wrap success result-in">
+  <view class="title">需求已提交</view><view class="muted">团队将通过你填写的微信号联系你，确认款式与报价。</view>
+  <button id="touch-startNew-1" bindtouchstart="touchRipple" data-light="yes" class="primary another" hover-class="pressed" hover-start-time="0" hover-stay-time="85" bindtap="startNew">再提交一条需求</button>
+  <navigator id="touch-home-2" bindtouchstart="touchRipple" open-type="switchTab" url="/pages/home/index" class="secondary" hover-class="pressed" hover-start-time="0" hover-stay-time="85">返回首页</navigator>
+</view>
+<form wx:else class="form with-bottom" bindsubmit="submit">
+  <view class="form-intro">写下用途和预计数量，团队将通过微信联系你，确认款式与报价。</view>
+  <navigator id="touch-works-3" bindtouchstart="touchRipple" class="works" url="/pages/works/index" hover-class="pressed" hover-start-time="0" hover-stay-time="85">查看往期作品　›</navigator>
+  <view class="form-fields phase-content middle">
+    <label for="field-organization" class="line {{activeField === 'organization' ? 'field-active' : ''}}">
+      <text class="line-label">组织名称</text>
+      <input id="field-organization" name="organization" maxlength="100" placeholder="社团、企业或赛事名称" placeholder-class="input-hint" bindfocus="focusField" bindblur="blurField"/>
+    </label>
+    <label for="field-person" class="line {{activeField === 'person' ? 'field-active' : ''}}">
+      <text class="line-label">联系人</text>
+      <input id="field-person" name="person" maxlength="48" placeholder="怎么称呼你" placeholder-class="input-hint" bindfocus="focusField" bindblur="blurField"/>
+    </label>
+    <label for="field-wechatId" class="line {{activeField === 'wechatId' ? 'field-active' : ''}}">
+      <text class="line-label">微信号</text>
+      <input id="field-wechatId" name="wechatId" maxlength="64" placeholder="用于联系设计与报价" placeholder-class="input-hint" bindfocus="focusField" bindblur="blurField"/>
+    </label>
+    <label for="field-phone" class="line {{activeField === 'phone' ? 'field-active' : ''}}">
+      <text class="line-label">联系电话</text>
+      <input id="field-phone" name="phone" maxlength="30" placeholder="填写联系电话" placeholder-class="input-hint" bindfocus="focusField" bindblur="blurField"/>
+    </label>
+    <label for="field-quantity" class="line {{activeField === 'quantity' ? 'field-active' : ''}}">
+      <text class="line-label">预计数量</text>
+      <input id="field-quantity" name="quantity" type="number" maxlength="6" placeholder="填写数量" placeholder-class="input-hint" bindfocus="focusField" bindblur="blurField"/>
+      <text class="quantity-unit">件</text>
+    </label>
+    <label for="field-idea" class="line note {{activeField === 'idea' ? 'field-active' : ''}}">
+      <text class="line-label">定制想法</text>
+      <textarea id="field-idea" name="idea" maxlength="1000" placeholder="款式、用途或期望交付时间" placeholder-class="input-hint" bindfocus="focusField" bindblur="blurField"/>
+    </label>
+  </view>
+  <view class="bottom"><button id="touch-button-10" bindtouchstart="touchRipple" data-off="{{busy}}" data-light="yes" form-type="submit" class="primary" disabled="{{busy}}" loading="{{busy}}" hover-class="pressed" hover-start-time="0" hover-stay-time="85">提交需求</button></view>
+</form>
+</view>
+<template is="ripple" data="{{wave: wave}}"/>

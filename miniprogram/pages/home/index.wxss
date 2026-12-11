@@ -1,0 +1,46 @@
+
+.home { padding-top: 26rpx; padding-bottom: 20rpx; }
+.grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24rpx; margin-top: 23rpx; }
+.cover { width: 100%; height: 268rpx; border-radius: 9rpx; background: #e9ebe8; }
+.fallback,.skeleton { display: flex; align-items: center; justify-content: center; color: #6b7474; }
+.name { margin: 10rpx 0 2rpx; font-size: 28rpx; font-weight: 550; }
+.editorial-links {display:grid;grid-template-columns:1fr;gap:22rpx;margin:0 0 12rpx;}
+.editorial-card {display:block;overflow:hidden;border-radius:7rpx;background:#eef0ed;}
+.editorial-card image {display:block;width:100%;height:330rpx;}
+.editorial-caption {display:flex;align-items:center;justify-content:space-between;padding:20rpx 24rpx;font-size:38rpx;font-weight:600;}
+.editorial-caption text:first-child {font-family:var(--font-display);letter-spacing:1rpx;}
+.editorial-caption text:last-child {font-size:24rpx;color:#5d706f;}
+.home .phase-title { --phase-delay:55ms; }
+.grid .product:first-child { --phase-delay:65ms; }
+.grid .product:nth-child(2) { --phase-delay:85ms; }
+.editorial-banner {width:calc(100% - 64rpx);height:330rpx;margin:24rpx auto 0;background:#ebedeb;display:block;}
+.banner-photo {width:100%;height:100%;}
+.heading-row {display:flex;align-items:center;justify-content:space-between;gap:20rpx;padding:0 0 28rpx;margin-bottom:32rpx;border-bottom:1rpx solid var(--line);}
+.hero-heading {font-family:var(--font-display);font-size:34rpx;font-weight:600;letter-spacing:2rpx;line-height:1.25;}
+.custom-entry {min-height:58rpx;display:flex;align-items:center;flex-shrink:0;padding:0 4rpx;color:var(--accent);font-size:25rpx;line-height:1.4;border-bottom:1rpx solid #89999e;}
+
+.brand-intro { padding-top: 36rpx; padding-bottom: 8rpx; }
+
+.brand-statement { font-size: 36rpx; line-height: 1.55; font-family:var(--font-display); color: #263c42; }
+
+.brand-name { display: flex; flex-direction:column; align-items:flex-start; gap:8rpx; min-width:0; }
+.brand-english { font-family:var(--font-wordmark);font-size:62rpx;line-height:1.14;font-weight:700;letter-spacing:-1.6rpx;color:var(--forest);white-space:nowrap; }
+
+.belief-entry {display:block;padding:0 0 8rpx;}
+.lifestyle-heading {display:flex;align-items:center;justify-content:space-between;gap:20rpx;}
+.belief-heading {font-family:var(--font-display);letter-spacing:1rpx;font-size:43rpx;font-weight:600;color:#283927;}
+.belief-logo {width:50rpx;height:56rpx;flex-shrink:0;}
+.belief-entry .brand-statement {margin:22rpx 0 12rpx;font-size:32rpx;line-height:1.6;}
+.lifestyle-body {font-size:28rpx;line-height:1.8;color:#485550;}
+.lifestyle-link {margin-top:22rpx;font-size:25rpx;color:var(--forest);}
+.editorial-card {position:relative;}
+.editorial-caption {position:absolute;bottom:0;left:0;right:0;padding:54rpx 26rpx 20rpx;color:white;background:linear-gradient(transparent,rgba(19,31,24,.8));}
+.editorial-caption text:last-child {color:white;}
+
+.banner-frame {position:relative;margin:24rpx 32rpx 0;overflow:hidden;border-radius:6rpx;}
+.banner-frame .editorial-banner {width:100%;margin:0;}
+.slide-track {position:absolute;bottom:20rpx;left:22rpx;display:flex;align-items:center;gap:6rpx;background:rgba(21,36,27,.48);padding:10rpx 12rpx;border-radius:3rpx;pointer-events:none;}
+.slide-mark {width:12rpx;height:4rpx;background:rgba(255,255,255,.55);transition:width 240ms ease;}
+.slide-mark.current {width:38rpx;background:white;}
+.editorial-caption text:last-child {border:1rpx solid rgba(255,255,255,.65);padding:2rpx 12rpx;}
+@media (prefers-reduced-motion:reduce) {.slide-mark {transition:none;}}

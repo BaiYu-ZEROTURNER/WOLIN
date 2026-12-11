@@ -1,0 +1,17 @@
+.shelf { padding-top: 36rpx; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 16rpx; border-bottom: 1rpx solid var(--line); }
+.shop-heading { font: 600 40rpx/1.4 var(--font-display); color: var(--forest); }
+.count { font-size: 24rpx; color: var(--muted); }
+.card { display: grid; grid-template-columns: minmax(0, 44fr) minmax(0, 56fr); gap: 22rpx; padding: 28rpx 0; border-bottom: 1rpx solid var(--line); }
+.frame { display: flex; align-items: center; justify-content: center; min-height: 240rpx; background: #eeefea; }
+.cover { width: 100%; height: 250rpx; }
+.name { font-size: 31rpx; font-weight: 600; overflow-wrap: anywhere; }
+.price { color: var(--forest); font-size: 34rpx; }
+.currency, .spec { font-size: 25rpx; }
+.spec { padding: 12rpx 0; color: var(--forest); }
+.quantity { display: flex; align-items: center; gap: 18rpx; }
+.quantity button { margin: 0; padding: 0; width: 58rpx; height: 58rpx; line-height: 58rpx; background: #eff1ed; }
+.purchase { grid-column: 1 / -1; width: 100%; }
+.state, .no-photo { color: var(--muted); font-size: 26rpx; }
+.state { padding: 68rpx 18rpx; text-align: center; }
+.brand-tree { display: block; width: 52rpx; height: 62rpx; margin: 0 auto 20rpx; }

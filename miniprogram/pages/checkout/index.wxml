@@ -1,0 +1,14 @@
+<import src="/utils/ripple.wxml"/>
+<view wx:if="{{ready}}" class="wrap with-bottom">
+  <view class="summary {{routeMotion}}"><image wx:if="{{item.image}}" class="thumb" src="{{item.image}}" mode="aspectFill"/><view><view class="section-title">{{item.name}}</view><view class="small">{{item.color}} · {{item.size}}　× {{item.quantity}}</view></view></view>
+  <view class="separator"></view><view class="section-title">收货信息</view>
+  <form bindsubmit="submit">
+    <view class="field"><text class="field-label">收件人</text><input id="touch-person-1" bindtouchstart="touchRipple" placeholder-class="placeholder" placeholder="姓名" name="person" maxlength="48" /></view>
+    <view class="field"><text class="field-label">联系电话</text><input id="touch-phone-2" bindtouchstart="touchRipple" placeholder-class="placeholder" placeholder="11 位手机号" type="number" name="phone" maxlength="11" /></view>
+    <view class="field"><text class="field-label">收货地址</text><textarea id="touch-address-3" bindtouchstart="touchRipple" placeholder-class="placeholder" placeholder="省市区、街道及门牌号" name="address" maxlength="240" /></view>
+    <view class="separator"></view><view class="row"><text>商品金额</text><text>¥{{subtotal}}</text></view><view class="row"><text>运费</text><text>¥{{shipping}}</text></view>
+    <view class="bottom"><button id="touch-button-4" bindtouchstart="touchRipple" data-off="{{busy}}" data-light="yes" class="primary" hover-class="pressed" hover-start-time="0" hover-stay-time="85" form-type="submit" loading="{{busy}}" disabled="{{busy}}">{{preview ? '提交测试订单' : '提交并支付'}}　¥{{total}}</button></view>
+  </form>
+</view>
+<view wx:else class="notice">{{error || '正在核对商品…'}}<button id="touch-reload-5" bindtouchstart="touchRipple" wx:if="{{error}}" class="retry" bindtap="reload">重试</button></view>
+<template is="ripple" data="{{wave: wave}}"/>

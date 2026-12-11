@@ -1,0 +1,33 @@
+<import src="/utils/ripple.wxml"/>
+<view class="sequence-{{motion}}">
+<view wx:if="{{banners.length}}" class="banner-frame phase-photo">
+<image wx:if="{{banners.length === 1}}" class="editorial-banner" src="{{banners[0].image}}" mode="aspectFill" aria-label="{{banners[0].alt}}" />
+<swiper wx:elif="{{banners.length > 1}}" class="editorial-banner" current="{{bannerIndex}}" autoplay="{{visible && !reduceMotion}}" circular interval="5100" duration="{{reduceMotion ? 0 : 380}}" bindchange="slide">
+  <swiper-item wx:for="{{banners}}" wx:key="key"><image class="banner-photo" src="{{item.image}}" mode="aspectFill" aria-label="{{item.alt}}"/></swiper-item>
+</swiper>
+  <view wx:if="{{banners.length > 1}}" class="slide-track" aria-hidden="true">
+    <view wx:for="{{banners}}" wx:key="key" class="slide-mark {{bannerIndex === index ? 'current' : ''}}"></view>
+  </view>
+</view>
+<view class="wrap brand-intro phase-content middle">
+  <view class="heading-row"><view class="brand-name"><view class="hero-heading">沃林向远</view><text class="brand-english" lang="en">VectorGrow</text></view><navigator id="touch-custom-1" bindtouchstart="touchRipple" class="custom-entry to-custom" open-type="switchTab" url="/pages/custom/index" hover-class="pressed" hover-start-time="0" hover-stay-time="85">团队定制</navigator></view>
+  <navigator id="touch-culture-4" bindtouchstart="touchRipple" class="belief-entry" open-type="reLaunch" url="/pages/culture/index" hover-class="pressed" hover-start-time="0" hover-stay-time="85">
+    <view class="lifestyle-heading">
+      <view class="belief-heading">我们的生活方式</view>
+      <image class="belief-logo" src="/assets/vectorgrow-tree.svg" mode="aspectFit" aria-label="VectorGrow 树形标志"/>
+    </view>
+    <view class="brand-statement">时代如潮，我们拥抱变化，也将舵握在自己手中。带着好奇探索科技，驶向自己选择的未来。</view>
+    <view class="lifestyle-link">认识我们的团队　↗</view>
+  </navigator>
+</view>
+<view class="wrap home phase-content late">
+  <view wx:if="{{error}}" class="notice">{{error}}<button id="touch-reload-3" bindtouchstart="touchRipple" class="retry" bindtap="reload" hover-class="pressed" hover-start-time="0" hover-stay-time="85">重新加载</button></view>
+  <view class="editorial-links">
+
+    <navigator id="touch-works-5" bindtouchstart="touchRipple" class="editorial-card" url="/pages/works/index" hover-class="pressed" hover-start-time="0" hover-stay-time="85">
+      <image src="/assets/sweatshirt.jpg" mode="aspectFill" /><view class="editorial-caption"><text>往期作品</text><text>↗</text></view>
+    </navigator>
+  </view>
+</view>
+</view>
+<template is="ripple" data="{{wave: wave}}"/>

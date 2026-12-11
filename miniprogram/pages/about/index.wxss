@@ -1,0 +1,3 @@
+
+.about-entry {margin:48rpx 32rpx;background:var(--pale);border-top:4rpx solid var(--leaf);}
+.about-mark {width:76rpx;height:108rpx;margin:0 auto 16rpx;}

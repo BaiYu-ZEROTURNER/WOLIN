@@ -1,0 +1,7 @@
+<import src="/utils/ripple.wxml"/>
+<view class="wrap sequence-{{motion}}">
+  <view class="profile-links phase-content">
+    <navigator id="touch-orders" bindtouchstart="touchRipple" class="menu-row" url="/pages/orders/index" hover-class="pressed" hover-start-time="0" hover-stay-time="85">历史订单<text class="chevron">›</text></navigator>
+  </view>
+</view>
+<template is="ripple" data="{{wave: wave}}"/>

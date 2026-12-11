@@ -1,0 +1,6 @@
+<template name="ripple">
+  <view class="motion-probe" aria-hidden="true"></view>
+  <view wx:if="{{wave}}" class="ripple-mask" aria-hidden="true" style="{{wave.mask}}">
+    <view class="ripple-disc {{wave.phase}} {{wave.light ? 'ripple-light' : ''}}" style="{{wave.disc}}"></view>
+  </view>
+</template>

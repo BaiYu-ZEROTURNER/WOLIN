@@ -1,0 +1,37 @@
+<view class="shop {{motion}}">
+  <view class="wrap shelf">
+    <view class="section-head">
+      <view class="shop-heading">在售商品</view>
+      <text wx:if="{{!loading && !error && products.length}}" class="count">{{products.length}} 款</text>
+    </view>
+    <view wx:if="{{loading}}" class="state">正在加载商品…</view>
+    <view wx:elif="{{error}}" class="state">商品加载失败<button class="retry" bindtap="reload">重新加载</button></view>
+    <view wx:elif="{{!products.length}}" class="state">
+      <image class="brand-tree" src="/assets/vectorgrow-tree.svg" mode="aspectFit" aria-hidden="true"/>
+      <text>暂无在售商品</text>
+    </view>
+    <block wx:else>
+      <view class="catalog">
+        <view wx:for="{{products}}" wx:key="id" class="card">
+          <navigator class="frame" url="{{item.url}}" aria-label="{{item.name}}，查看商品详情">
+            <image wx:if="{{item.image}}" class="cover" src="{{item.image}}" mode="aspectFit" lazy-load/>
+            <text wx:else class="no-photo">暂无商品图</text>
+          </navigator>
+          <view class="details">
+            <view class="name">{{item.name}}</view>
+            <view class="price"><text class="currency">¥</text>{{item.price}}</view>
+            <picker mode="selector" range="{{item.variants}}" range-key="label" value="{{item.selected}}" data-index="{{index}}" bindchange="choose">
+              <view class="spec">{{item.variants[item.selected].label}}　⌄</view>
+            </picker>
+            <view class="quantity">
+              <button aria-label="减少数量" data-index="{{index}}" data-delta="-1" disabled="{{item.quantity <= 1}}" bindtap="step">−</button>
+              <text>{{item.quantity}}</text>
+              <button aria-label="增加数量" data-index="{{index}}" data-delta="1" disabled="{{item.quantity >= item.variants[item.selected].stock || item.quantity >= 999}}" bindtap="step">＋</button>
+            </view>
+          </view>
+          <button class="primary purchase" data-index="{{index}}" bindtap="buy" disabled="{{mode === 'web'}}" hover-class="pressed">{{mode === 'web' ? '暂未开放支付' : mode === 'preview' ? '模拟购买' : '立即购买'}}</button>
+        </view>
+      </view>
+    </block>
+  </view>
+</view>

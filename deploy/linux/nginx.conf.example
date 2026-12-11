@@ -1,0 +1,34 @@
+# 放入 Nginx 的 http 配置上下文，例如 /etc/nginx/conf.d/campus-shop.conf。
+# 将 shop.example.com 替换为实际域名，并指定已经签发的证书及私钥。
+server {
+    listen 80;
+    server_name shop.example.com;
+    return 301 https://shop.example.com$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    server_name shop.example.com;
+
+    ssl_certificate /etc/letsencrypt/live/shop.example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/shop.example.com/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+
+    # 后台以 base64 JSON 上传不超过 5 MB 的商品图片。
+    client_max_body_size 8m;
+
+    location = / {
+        return 302 /admin/;
+    }
+
+    # 覆盖后台、资源、业务接口及微信支付和退款回调 /api/wechat/notify。
+    # 不改写请求路径、正文或微信支付签名头。
+    location / {
+        proxy_pass http://127.0.0.1:4300;
+        proxy_http_version 1.1;
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header Connection "";
+    }
+}

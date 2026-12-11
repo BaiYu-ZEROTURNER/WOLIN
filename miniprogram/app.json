@@ -1,0 +1,48 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/shop/index",
+    "pages/product/index",
+    "pages/checkout/index",
+    "pages/profile/index",
+    "pages/orders/index",
+    "pages/custom/index",
+    "pages/works/index",
+    "pages/about/index",
+    "pages/culture/index"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#f8f8f6",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "沃林向远",
+    "backgroundColor": "#f8f8f6",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#788080",
+    "selectedColor": "#304c38",
+    "backgroundColor": "#f8f8f6",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/shop/index",
+        "text": "商城"
+      },
+      {
+        "pagePath": "pages/custom/index",
+        "text": "团队定制"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

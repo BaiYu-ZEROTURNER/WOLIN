@@ -1,0 +1,3 @@
+.summary { display:flex; gap:24rpx; align-items:center; }
+.thumb { width:132rpx;height:146rpx;border-radius:6rpx;background:#e9ebe8; }
+.row { margin-top:12rpx; }

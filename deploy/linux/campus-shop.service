@@ -1,0 +1,33 @@
+[Unit]
+Description=Campus apparel shop
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=campus-shop
+Group=campus-shop
+WorkingDirectory=/opt/campus-shop
+StateDirectory=campus-shop
+StateDirectoryMode=0750
+UMask=0077
+
+Environment=NODE_ENV=production
+Environment=SHOP_MODE=live
+Environment=SHOP_HOST=127.0.0.1
+Environment=SHOP_PORT=4300
+Environment=SHOP_DATA=/var/lib/campus-shop
+EnvironmentFile=/etc/campus-shop/shop.env
+
+# 若 Node 安装在其他位置，请改为 Node 24 可执行文件的绝对路径。
+ExecStart=/usr/bin/node /opt/campus-shop/server/app.js
+Restart=on-failure
+RestartSec=5s
+
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target

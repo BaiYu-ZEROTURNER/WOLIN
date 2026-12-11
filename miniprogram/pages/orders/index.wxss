@@ -1,0 +1,11 @@
+.order {padding:24rpx;border:1rpx solid var(--line);border-radius:10rpx;margin:0 0 20rpx;background:#ffffff;}
+.name {margin:16rpx 0 4rpx;}
+.state {font-size:25rpx;color:#4b626a;}
+.more {text-align:right;margin-top:12rpx;}
+.details {margin-top:12rpx;padding-top:12rpx;border-top:1rpx solid var(--line);line-height:1.8;word-break:break-all;}
+.actions {display:flex;gap:10rpx;justify-content:flex-end;border-top:1rpx solid var(--line);margin-top:16rpx;padding-top:16rpx;}
+.actions button {padding:11rpx 15rpx;font-size:24rpx;border:1rpx solid var(--line);border-radius:6rpx;}
+.actions .pay {background:var(--ink);color:white;}
+.empty {padding:30rpx;text-align:center;} .empty .secondary {margin-top:32rpx;}
+.state {padding:3rpx 12rpx;background:#edf1ee;border-radius:3rpx;}
+.actions .pay {background:#496879;border-color:#496879;}

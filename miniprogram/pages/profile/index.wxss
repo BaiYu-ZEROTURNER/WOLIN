@@ -1,0 +1,9 @@
+.profile-links {border:1rpx solid var(--line);padding:0 20rpx;background:white;}
+.profile-links .menu-row {
+  border-left:0;
+  padding:0 12rpx;
+  min-height:104rpx;
+  font-size:inherit;
+}
+.profile-links .chevron {font-family:sans-serif;font-weight:400;letter-spacing:0;}
+.profile-links .menu-row:last-child {border-bottom:0;}

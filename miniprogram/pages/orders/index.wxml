@@ -1,0 +1,28 @@
+<import src="/utils/ripple.wxml"/>
+<view class="wrap {{routeMotion}}">
+  <view wx:if="{{error}}" class="notice">{{error}}<button id="touch-reload-1" bindtouchstart="touchRipple" class="retry" bindtap="reload">重新加载</button></view>
+  <view wx:elif="{{loading}}" class="notice">正在读取订单…</view>
+  <view wx:elif="{{!orders.length}}" class="empty"><view class="section-title">您暂时没订单哦</view></view>
+  <block wx:else>
+  <view wx:for="{{orders}}" wx:key="id" class="order">
+    <view id="touch-toggle-3-{{item.id}}" bindtouchstart="touchRipple" data-id="{{item.id}}" bindtap="toggle">
+      <view class="row"><text class="small">{{item.displayTime}}</text><text class="state">{{item.state}}</text></view>
+      <view class="section-title name">{{item.name}}</view>
+      <view class="row"><text class="small">{{item.color}} · {{item.size}}　× {{item.quantity}}</text><text class="price">¥{{item.displayTotal}}</text></view>
+      <view class="more small">{{expanded === item.id ? '收起详情' : '订单详情'}}　{{expanded === item.id ? '−' : '›'}}</view>
+    </view>
+    <view wx:if="{{expanded === item.id}}" class="details">
+      <view>收件人　{{item.person}}　{{item.displayPhone}}</view>
+      <view>地址　{{item.address}}</view>
+      <view wx:if="{{item.tracking}}" selectable>物流　{{item.tracking}}</view>
+      <view class="small" selectable>订单号　{{item.id}}</view>
+    </view>
+    <view wx:if="{{canManage && item.state === '待付款'}}" class="actions">
+      <button id="touch-sync-4-{{item.id}}" bindtouchstart="touchRipple" data-off="{{!!actionId}}" data-id="{{item.id}}" data-action="sync" bindtap="act" disabled="{{!!actionId}}">查支付状态</button>
+      <button id="touch-cancel-5-{{item.id}}" bindtouchstart="touchRipple" data-off="{{!!actionId}}" data-id="{{item.id}}" data-action="cancel" bindtap="act" disabled="{{!!actionId}}">取消订单</button>
+      <button id="touch-pay-6-{{item.id}}" bindtouchstart="touchRipple" data-off="{{!!actionId}}" data-light="yes" data-id="{{item.id}}" data-action="pay" bindtap="act" class="pay" disabled="{{!!actionId}}">继续付款</button>
+    </view>
+  </view>
+  </block>
+</view>
+<template is="ripple" data="{{wave: wave}}"/>

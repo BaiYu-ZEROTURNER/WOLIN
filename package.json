@@ -1,0 +1,10 @@
+{
+  "name": "campus-apparel-shop",
+  "private": true,
+  "description": "校园服饰微信小程序与管理后台",
+  "engines": { "node": ">=22.13.0" },
+  "scripts": {
+    "start": "node server/app.js",
+    "test": "node --test test/*.test.* server/test/*.test.*"
+  }
+}

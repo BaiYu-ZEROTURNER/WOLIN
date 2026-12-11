@@ -1,0 +1,26 @@
+<import src="/utils/ripple.wxml"/>
+<view class="culture-page sequence-{{motion}}">
+  <navigator wx:if="{{rootEntry}}" class="return-home" open-type="switchTab" url="/pages/home/index" hover-class="pressed">‹ 返回首页</navigator>
+  <view class="photo-window"><image class="fabric phase-photo" src="{{culture.image}}" mode="aspectFill" /></view>
+  <view class="wrap journal">
+    <view id="team" class="chapter {{seen.team ? 'arrived' : ''}}">
+      <view class="chapter-title">我们是谁</view>
+      <image wx:if="{{teamImage}}" class="team-photo" mode="widthFix" src="{{teamImage}}" lazy-load />
+      <view class="paragraph" wx:for="{{aboutParagraphs}}" wx:key="*this">{{item}}</view>
+    </view>
+    <view id="life" class="chapter {{seen.life ? 'arrived' : ''}}">
+      <view class="chapter-title">我们的生活方式</view>
+      <view class="paragraph">我们愿意拥抱不确定性，对科技的进步保持好奇，对尚未成形的未来有所期待。越是有新的可能，越值得问问自己：我想把时间给谁，把精力用在哪里，怎样的生活让我感到幸福？</view>
+      <view class="paragraph">对我们来说，主体性就体现在这些日常的取舍里。愿意投入热爱的事，也听得见身体需要休息的声音。认真吃饭，尽兴运动，给亲近的人留出从容相处的时间。照顾好自己的健康与幸福，便更有余力去探索变化中的世界。</view>
+    </view>
+    <view id="belief" class="chapter {{seen.belief ? 'arrived' : ''}}">
+      <view class="chapter-title">我们相信什么</view>
+      <view wx:if="{{culture.intro}}" class="paragraph">{{culture.intro}}</view>
+      <view wx:if="{{culture.values.length}}" class="paragraph"><text wx:for="{{culture.values}}" wx:key="key">{{item.body}}</text></view>
+    </view>
+    <navigator id="touch-works-1" bindtouchstart="touchRipple" class="menu-row" url="/pages/works/index" hover-class="pressed" hover-start-time="0" hover-stay-time="85">往期作品<text class="chevron">›</text></navigator>
+    <navigator id="touch-custom-2" bindtouchstart="touchRipple" data-light="yes" class="primary call to-custom" open-type="switchTab" url="/pages/custom/index" hover-class="pressed" hover-start-time="0" hover-stay-time="85">提交定制需求</navigator>
+  </view>
+</view>
+<view wx:if="{{error}}" class="notice">未能刷新服务器内容<button class="retry" bindtap="reload" hover-class="pressed" hover-start-time="0" hover-stay-time="85">重新加载</button></view>
+<template is="ripple" data="{{wave: wave}}"/>

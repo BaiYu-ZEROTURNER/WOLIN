@@ -1,0 +1,16 @@
+<import src="/utils/ripple.wxml"/>
+<view wx:if="{{product}}" class="with-bottom">
+  <image wx:if="{{product.image}}" class="picture {{routeMotion}}" src="{{product.image}}" mode="aspectFill" />
+  <view class="wrap detail {{routeMotion}}">
+    <view class="title">{{product.name}}</view><view class="amount price">¥{{price}}</view>
+    <view class="choice"><text>颜色</text><view class="options"><button id="touch-chooseColor-1-{{index}}" bindtouchstart="touchRipple" wx:for="{{colors}}" wx:key="*this" hover-class="chip-down" hover-start-time="0" hover-stay-time="80" class="chip {{item === color ? 'chosen' : ''}}" bindtap="chooseColor" data-color="{{item}}">{{item}}</button></view></view>
+    <view class="choice"><text>尺码</text><view class="options"><button id="touch-chooseSize-2-{{index}}" bindtouchstart="touchRipple" data-off="{{item.stock === 0}}" wx:for="{{sizes}}" wx:key="size" hover-class="chip-down" hover-start-time="0" hover-stay-time="80" class="chip {{item.size === size ? 'chosen' : ''}}" bindtap="chooseSize" data-size="{{item.size}}" disabled="{{item.stock === 0}}">{{item.size}}</button></view><button id="touch-guide-3" bindtouchstart="touchRipple" class="small text-link" bindtap="guide">尺码表</button></view>
+    <view class="choice"><text>数量</text><view class="stepper"><button id="touch-step-4" bindtouchstart="touchRipple" data-off="{{quantity <= 1}}" disabled="{{quantity <= 1}}" data-step="-1" bindtap="step">−</button><text>{{quantity}}</text><button id="touch-step-5" bindtouchstart="touchRipple" data-off="{{quantity >= stock || quantity >= 999}}" disabled="{{quantity >= stock || quantity >= 999}}" data-step="1" bindtap="step">＋</button></view></view>
+    <view class="shipping small">{{product.shipping ? '运费 ¥' + shipping : '包邮'}}</view>
+    <view wx:if="{{product.description}}" class="paragraph">{{product.description}}</view>
+  </view>
+  <view class="bottom"><button id="touch-buy-6" bindtouchstart="touchRipple" data-off="{{!stock || !ready || mode === 'web'}}" data-light="yes" class="primary" hover-class="pressed" hover-start-time="0" hover-stay-time="85" bindtap="buy" disabled="{{!stock || !ready || mode === 'web'}}">{{!stock ? '暂时售罄' : mode === 'web' ? '暂未开放支付' : mode === 'preview' ? '模拟购买' : '立即购买'}}</button></view>
+</view>
+<view wx:if="{{error}}" class="notice">{{error}}<button id="touch-reload-7" bindtouchstart="touchRipple" class="retry" bindtap="reload">重新加载</button></view>
+<view wx:elif="{{!product}}" class="notice">正在加载商品…</view>
+<template is="ripple" data="{{wave: wave}}"/>
